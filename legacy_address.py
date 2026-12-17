@@ -28,7 +28,7 @@ def mnemo(bts=128):                                                         # bt
     ent = token_bytes(bts // 8)                                             # echte zufallszahl (secrets): 128 bit (16 bytes)
     chk = sha256(ent).digest()[0] >> 4                                      # checksum: erste 4 bit des SHA-256
     cmb = (int.from_bytes(ent) << 4) | chk                                  # kombiniert (concat): entropy + checksum
-    lng = (bts + 4) // 11                                                   # anzahl indizies (anzahl gesamtbits // 11bit chunks)
+    lng = (bts + 4) // 11                                                   # anzahl indizes (anzahl gesamtbits // 11bit chunks)
 
     idx = []                                                                # init: leere index liste zum befüllen: list[int]
     for _ in range(lng):                                                    # loop: über anzahl words in ziel seedphrase
@@ -88,7 +88,7 @@ def address(pbk):                                                           # ad
     pkh.update(sha)                                                         # mehr schutz gg shor-algo (wg. quantencomputing)
     pkh = pkh.digest()                                                      # publickey hash (bytes)
 
-    pkv = b'\x00' + pkh                                                     # bytes concat: version(0x00:mainnet) + publickey
+    pkv = b'\x00' + pkh                                                     # bytes concat: version(0x00:mainnet) + publickey hash
     chk = sha256(sha256(pkv).digest()).digest()[:4]                         # checksum hash (double sha256): davon erste 4 bytes
     
     abin = pkv + chk                                                        # address (binary) = version + pubkeyhash + checksum
@@ -118,25 +118,25 @@ if __name__ == "__main__":                                                  # ex
 
 # Shor-Algorithmus:
     # Berechnet Privatekey direkt aus Publickey (knackt ECDSA)
-    # Seed Phrase stärke & PBKDF2 Obfuscation daher irrelevant für Shor
+    # Seed Phrase Stärke & PBKDF2 Obfuscation daher irrelevant für Shor
     # Schutz:
         # Adressen die noch nie TX gesendet haben sind sicherer gegen Shor
         # da Public Key nicht öffentlich ist
-        # Shor Müsste erst RIPEMD160 & SHA256 knacken (ineffizient)
+        # Shor müsste erst RIPEMD160 & SHA256 knacken (ineffizient)
         # Darum gelten "Unused Addresses" als deutlich sicherer
         
 #---------------------------------------------------------------------------
 
 # Grover-Algorithmus:
     # Geeigneter für Quantum Attacks auf Hashes
-    # Aber immernoch ineffizient (halbiert nur Ergebnisraum)
+    # Aber immer noch ineffizient (halbiert nur Ergebnisraum)
 
 #---------------------------------------------------------------------------
 
 # Heutige Quantencomputer:
     # Kohärenzzeit ("Quantum Runtime"): max. 100 bis 300 Mikrosekunden
     # Studie aus 2022 schätzte, man bräuchte ca:
-        # 317 Mio physische Qubits, um secp256k1 in einer 1h zu knacken
+        # 317 Mio physische Qubits, um secp256k1 in 1h zu knacken
         # 1.9 Mrd physische Qubits, um secp256k1 in 10min zu knacken
     # Google's "Willow" QC hat ca. 100 ph. Qubits:
         # aber hardwarebasierte Quantum Error Correction (QEC)

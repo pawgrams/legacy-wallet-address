@@ -1,6 +1,6 @@
 # 🔑 Legacy Address
 
-Eine Legacy-Adresse ist die Bitcoin-Adresse, die mit `1` beginnt. Das Skript `legacy_address.py` rechnet sie aus Entropy, Seed Phrase, Master Seed und Public Key. Die Schlüssel aus einem Lauf sind nur zum Nachrechnen, nicht für echte Coins.
+Eine Legacy-Adresse ist die Bitcoin-Adresse, die mit `1` beginnt. Das Skript `legacy_address.py` rechnet sie aus Entropy, Seed Phrase, Master Seed und Public Key. Die Schlüssel aus einem Lauf sind nur zum Nachrechnen, nicht für echte Coins. Voraussetzung: Python 3.11 oder neuer.
 
 ```
 pip install mnemonic pycryptodome ecdsa base58
@@ -27,7 +27,7 @@ python legacy_address.py
 - SHA-256 darüber, die ersten 4 Bit sind die Checksum (128 / 32)
 - 132 Bit in 12 Gruppen zu je 11 Bit
 - Jede Gruppe ist ein Index 0–2047 in der englischen BIP39-Liste
-- 12 Wörter aus 2048: etwa 340 Septillionen Kombinationen
+- 12 Wörter aus 2048: ca. 340 Sextillionen gültige Kombinationen (2^128)
 ```
 
 Die Phrase stellt die Wallet wieder her, auch offline. Darum heißt sie auch Backup Seed oder Recovery Phrase.
@@ -83,7 +83,7 @@ Beispiel einer Legacy-Adresse: `1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa`
 - Keine Ausgabe dieses Skripts für echte Coins verwenden.
 - Eine Adresse, die noch nie gesendet hat, zeigt den Public Key nicht on-chain.
 - Shor zielt auf den Public Key. Für eine ungenutzte Adresse müsste er erst SHA-256 und RIPEMD-160 brechen.
-- Grover halbiert den Suchraum eines Hashs, mehr nicht.
+- Grover: geeigneter für Quantum Attacks auf Hashes, aber immer noch ineffizient (halbiert nur Ergebnisraum).
 ```
 
 </h6></details></h3>
